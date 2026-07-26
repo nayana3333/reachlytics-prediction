@@ -52,7 +52,7 @@ jobs:
         run: python scripts/validate_verdict_space.py
 
   frontend-checks:
-    name: Frontend lint, typecheck, build
+    name: Frontend lint, typecheck, test, build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -75,6 +75,9 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Test
+        run: npm run test
 
       - name: Build
         run: npm run build

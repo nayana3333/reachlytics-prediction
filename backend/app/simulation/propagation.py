@@ -24,7 +24,9 @@ def _reason(persona: dict, action: str, score: float) -> str:
 
 
 def run_propagation(personas: list[dict], analysis: dict, target_audience: str, max_rounds: int) -> dict:
-    random.seed(f"{len(personas)}:{target_audience}:{max_rounds}")
+    # A local Random instance keeps this reproducible without mutating the
+    # global random module's state, which other callers may depend on.
+    rng = random.Random(f"{len(personas)}:{target_audience}:{max_rounds}")
     graph = build_social_graph(personas)
     seed_count = max(5, int(len(personas) * 0.08))
     ranked = sorted(
@@ -91,7 +93,7 @@ def run_propagation(personas: list[dict], analysis: dict, target_audience: str, 
             )
 
             if liked or commented or shared:
-                fanout = random.randint(4, 6) if shared else random.randint(2, 3)
+                fanout = rng.randint(4, 6) if shared else rng.randint(2, 3)
                 neighbors = sorted(
                     graph.neighbors(node),
                     key=lambda n: graph.edges[node, n]["interest_similarity"],

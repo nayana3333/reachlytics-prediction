@@ -83,6 +83,7 @@ The platform combines video upload, content analysis, synthetic persona generati
 | Layer | Tools |
 | --- | --- |
 | Frontend | Next.js, React, TypeScript, Tailwind CSS, React Flow |
+| Frontend Testing | Vitest, React Testing Library |
 | Backend | FastAPI, Python, SQLAlchemy |
 | Database | PostgreSQL, Alembic migrations |
 | Queue | Redis + Celery with inline fallback mode |
@@ -263,8 +264,11 @@ Frontend checks:
 cd frontend
 npm run lint
 npm run typecheck
+npm run test
 npm run build
 ```
+
+Frontend tests use Vitest + React Testing Library, covering the API client (auth headers, FormData vs. JSON handling, error parsing), the auth guard hook, the logout flow, and key UI components (`Button` loading/disabled states, `SimulationTable` empty/populated rendering, `MetricCard` tone variants).
 
 All of the above run automatically on every push via [GitHub Actions](.github/workflows/ci.yml).
 
@@ -341,7 +345,7 @@ Redis/Celery production mode should be paired with shared object storage for upl
 
 Documented honestly rather than discovered by a reviewer:
 
-- No automated frontend test suite yet (backend has 29 tests; frontend relies on lint/typecheck/build).
+- Frontend test coverage is targeted at the API client, auth flow, and shared UI primitives rather than full page/route coverage — deep component-tree tests (e.g. the graph visualization) are not yet included.
 - The post-simulation "explainer" ML model is intentionally not a second predictive model — see [Analytics and ML](#analytics-and-ml).
 - Production Celery/Redis requires shared object storage (S3 or similar) for uploaded videos before a separate worker can be safely deployed; the first hosted deployment intentionally runs inline.
 - ML model artifacts (`.joblib` files) are not committed to keep the repo lightweight — regenerate them with the scripts above before relying on `ml_verdict_prediction` output.
@@ -353,7 +357,7 @@ Documented honestly rather than discovered by a reviewer:
 - A/B testing between two uploaded videos
 - Shared object storage for production video uploads, enabling a real Celery worker deployment
 - LLM-generated report summaries (reports are currently template-based, not AI-generated)
-- Frontend automated test coverage
+- Frontend test coverage for the graph visualization and full page flows
 
 ## Project Documentation
 

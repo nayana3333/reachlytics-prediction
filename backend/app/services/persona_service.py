@@ -36,35 +36,37 @@ FALLBACK_INTERESTS = [
 
 
 def _fallback_personas(count: int, target_audience: str) -> list[dict]:
-    random.seed(f"{count}:{target_audience}")
+    # A local Random instance keeps this reproducible without mutating the
+    # global random module's state, which other callers may depend on.
+    rng = random.Random(f"{count}:{target_audience}")
     personas = []
     for index in range(count):
         in_target = index < int(count * 0.7)
-        interests = random.sample(FALLBACK_INTERESTS, 4)
+        interests = rng.sample(FALLBACK_INTERESTS, 4)
         if in_target and "startups" not in interests:
             interests[0] = "startups"
         personas.append(
             {
-                "name": f"{random.choice(FALLBACK_NAMES)} {index + 1}",
-                "age": random.randint(19, 45 if in_target else 58),
-                "location": random.choice(["Bengaluru, India", "Mumbai, India", "Delhi, India", "Austin, USA", "London, UK"]),
-                "profession": random.choice(
+                "name": f"{rng.choice(FALLBACK_NAMES)} {index + 1}",
+                "age": rng.randint(19, 45 if in_target else 58),
+                "location": rng.choice(["Bengaluru, India", "Mumbai, India", "Delhi, India", "Austin, USA", "London, UK"]),
+                "profession": rng.choice(
                     ["Founder", "Product Manager", "Designer", "Student", "Growth Marketer", "Software Engineer"]
                 ),
                 "interests": interests,
-                "pain_points": random.sample(
+                "pain_points": rng.sample(
                     ["low reach", "manual workflows", "unclear messaging", "limited budget", "slow content testing"], 2
                 ),
-                "content_preferences": random.sample(
+                "content_preferences": rng.sample(
                     ["short demos", "case studies", "before-after proof", "tutorials", "founder stories"], 2
                 ),
-                "engagement_tendency": round(random.uniform(0.35, 0.9 if in_target else 0.72), 2),
-                "share_probability": round(random.uniform(0.18, 0.78 if in_target else 0.55), 2),
-                "skepticism_level": round(random.uniform(0.1, 0.65 if in_target else 0.85), 2),
+                "engagement_tendency": round(rng.uniform(0.35, 0.9 if in_target else 0.72), 2),
+                "share_probability": round(rng.uniform(0.18, 0.78 if in_target else 0.55), 2),
+                "skepticism_level": round(rng.uniform(0.1, 0.65 if in_target else 0.85), 2),
                 "in_target": in_target,
             }
         )
-    random.shuffle(personas)
+    rng.shuffle(personas)
     return personas
 
 
