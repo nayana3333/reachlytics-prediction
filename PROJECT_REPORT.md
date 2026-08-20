@@ -87,7 +87,7 @@ The SQL analytics pack in `docs/sql_analytics_queries.sql` supports business-sty
 - AI-source audit
 - Content-quality vs outcome diagnostics
 
-These queries make the project suitable for analytics and decision-science interviews, not only software engineering discussions.
+These queries support analytics and decision-science use cases in addition to the core software engineering surface.
 
 ## 7. Model Evaluation
 

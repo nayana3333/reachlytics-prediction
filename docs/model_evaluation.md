@@ -66,7 +66,7 @@ Feature importance (this run's top 3, from the fallback plot below): `in_target_
 
 This run used the matplotlib feature-importance fallback, not a SHAP summary plot — `shap` requires compiling a native C++ extension, which needs Microsoft's C++ Build Tools that weren't installed in this environment. `train_verdict_classifier.py::save_shap_summary` already catches exactly this case and falls back automatically, so nothing broke — it's a live demonstration of the same "degrade gracefully" pattern used throughout the project (see the AI-provider fallbacks). Installing `shap`'s build prerequisites and re-running would produce a proper SHAP summary plot instead.
 
-This is the model to discuss as the predictive component in interviews.
+This is the predictive component of the system.
 
 ## Post-Simulation Explainer
 
@@ -74,9 +74,7 @@ The post-simulation model is intentionally not presented as a real prediction ta
 
 That means very high accuracy is expected and circular. In this run it scored **98.33% accuracy** (nearly perfect per-class precision/recall, confusing only 2 of 19 "Strong in-demo, no breakout" rows with "Solid in-target performance" — two labels with adjacent thresholds in the rule ladder). This is exactly the expected outcome, not an impressive one: its value is limited to sanity checking and interpretability, confirming that a simple model can recover the rule boundaries from final metric data almost perfectly, because those boundaries are themselves simple linear thresholds on the same features it was given.
 
-Use this wording in interviews:
-
-> The pre-simulation classifier is the predictive model. The post-simulation classifier is only an explainer/sanity check because it learns labels produced from the same final metrics.
+Summary: the pre-simulation classifier is the predictive model. The post-simulation classifier is only an explainer/sanity check because it learns labels produced from the same final metrics.
 
 ## Why This Matters For Decision Science
 

@@ -65,7 +65,7 @@ Steps:
 1. Open Render Dashboard.
 2. Choose `New`.
 3. Choose `Blueprint`.
-4. Select `nayana3333/Reachlytics`.
+4. Select `nayana3333/reachlytics-prediction`.
 5. Confirm the generated services.
 6. Deploy.
 7. Copy the backend URL after deployment.

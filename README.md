@@ -2,8 +2,7 @@
 
 **AI-assisted content analytics platform for predicting how product demo videos spread across synthetic social audiences.**
 
-[![CI](https://github.com/nayana3333/Reachlytics/actions/workflows/ci.yml/badge.svg)](https://github.com/nayana3333/Reachlytics/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/nayana3333/reachlytics-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/nayana3333/reachlytics-prediction/actions/workflows/ci.yml)
 
 Reachlytics turns a vague marketing question into a measurable simulation problem:
 
@@ -32,7 +31,6 @@ Rather than guessing how an audience will react to a demo video, Reachlytics sim
 - [Known Limitations](#known-limitations)
 - [Roadmap](#roadmap)
 - [Project Documentation](#project-documentation)
-- [License](#license)
 
 ## Preview
 
@@ -43,7 +41,7 @@ Rather than guessing how an audience will react to a demo video, Reachlytics sim
 ## Live Demo & Repository
 
 - **Frontend demo:** https://reachlytics.vercel.app
-- **GitHub:** https://github.com/nayana3333/Reachlytics
+- **GitHub:** https://github.com/nayana3333/reachlytics-prediction
 - **Full-stack local run:** `docker compose up --build`
 - **Project report:** [PROJECT_REPORT.md](PROJECT_REPORT.md)
 - **Deployment guide:** [DEPLOYMENT.md](DEPLOYMENT.md)
@@ -357,10 +355,6 @@ Redis/Celery production mode should be paired with shared object storage for upl
 - [DEPLOYMENT.md](DEPLOYMENT.md): deployment setup for frontend/backend
 - [docs/sql_analytics_queries.sql](docs/sql_analytics_queries.sql): SQL analytics pack
 - [docs/model_evaluation.md](docs/model_evaluation.md): model evaluation and honest ML framing
-
-## License
-
-Licensed under the [MIT License](LICENSE).
 
 ---
 
