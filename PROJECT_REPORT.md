@@ -124,15 +124,6 @@ A marketing or product team can use Reachlytics to compare content ideas before 
 - Inspect which persona types engaged and why
 - Use SQL analytics to compare repeated simulation runs
 
-## 10. Resume Framing
+## 10. Scope Note
 
-Best resume framing:
-
-- Data-driven content strategy
-- SQL-backed analytics
-- Multi-agent graph simulation
-- ML model evaluation
-- Explainable AI-assisted reasoning
-- Production-style backend architecture
-
-Avoid overclaiming the post-simulation classifier as a predictive model. It is an explainer/sanity-check, while the pre-simulation classifier is the predictive component.
+The post-simulation classifier is an explainer and sanity check, not a predictive model. The pre-simulation classifier is the predictive component.
